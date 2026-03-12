@@ -1,0 +1,556 @@
+{
+    "info": {
+        "name": "Admin API - Laravel",
+        "_postman_id": "e3c1d2a4-0000-0000-0000-000000000000",
+        "description": "Collection of Admin endpoints for Postman testing (login + token-protected CRUD)",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Login (get token)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"email\": \"admin@gmail.com\",\n  \"password\": \"password\"\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/admin/login",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["admin", "login"]
+                }
+            },
+            "response": [],
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "var jsonData = pm.response.json();",
+                            "if (jsonData.data && jsonData.data.token) {",
+                            "    pm.environment.set('token', jsonData.data.token);",
+                            "}",
+                            "pm.test('Token được lưu vào biến môi trường', function () {",
+                            "    pm.expect(pm.environment.get('token')).to.not.be.empty;",
+                            "});"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Login (wrong password)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"email\": \"admin@gmail.com\",\n  \"password\": \"wrongpassword\"\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/admin/login",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["admin", "login"]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Get current admin (me)",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/admin/me",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["admin", "me"]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Get current admin (no token)",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{baseUrl}}/admin/me",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["admin", "me"]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Get current admin (invalid token)",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer invalidtoken123"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/admin/me",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["admin", "me"]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Logout (no token)",
+            "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                    "raw": "{{baseUrl}}/admin/logout",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["admin", "logout"]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "List admins",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/admin/data",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["admin", "data"]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "List admins (no token)",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{baseUrl}}/admin/data",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["admin", "data"]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Create admin (no token)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"id_chuc_vu\": 1,\n  \"ho_va_ten\": \"Admin Test\",\n  \"so_dien_thoai\": \"0900000000\",\n  \"email\": \"admintest@example.com\",\n  \"password\": \"password\",\n  \"is_open\": 1,\n  \"is_master\": 0,\n  \"trang_thai\": 1\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/admin/create",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["admin", "create"]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Create admin",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"id_chuc_vu\": 1,\n  \"ho_va_ten\": \"Admin Test\",\n  \"so_dien_thoai\": \"0900000000\",\n  \"email\": \"admintest@example.com\",\n  \"password\": \"password\",\n  \"is_open\": 1,\n  \"is_master\": 0,\n  \"trang_thai\": 1\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/admin/create",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["admin", "create"]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Create admin (missing email)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"id_chuc_vu\": 1,\n  \"ho_va_ten\": \"Admin Test\",\n  \"so_dien_thoai\": \"0900000000\",\n  \"password\": \"password\",\n  \"is_open\": 1,\n  \"is_master\": 0,\n  \"trang_thai\": 1\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/admin/create",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["admin", "create"]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Update admin",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"id\": 5,\n  \"id_chuc_vu\": 2,\n  \"ho_va_ten\": \"Admin Test Update\",\n  \"so_dien_thoai\": \"0911111111\",\n  \"email\": \"admintest@example.com\",\n  \"password\": \"newpassword\",\n  \"is_open\": 1,\n  \"is_master\": 0,\n  \"trang_thai\": 1\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/admin/update",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["admin", "update"]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Delete admin",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"id\": 5\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/admin/delete",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["admin", "delete"]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Logout",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/admin/logout",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["admin", "logout"]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Người dùng - lấy danh sách",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/nguoi-dung/data",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["nguoi-dung", "data"]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Người dùng - tạo mới",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"id_chuc_vu\": 10,\n  \"id_doi_tac\": 1,\n  \"ho_va_ten\": \"Nguyen Van Test\",\n  \"so_dien_thoai\": \"0911111111\",\n  \"email\": \"testnguoidung@example.com\",\n  \"password\": \"password\",\n  \"du_lieu_khuon_mat\": null,\n  \"trang_thai\": 1\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/nguoi-dung/create",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["nguoi-dung", "create"]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Đối tác - lấy danh sách",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/doi-tac/data",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["doi-tac", "data"]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Đối tác - tạo mới",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"id_admin\": 1,\n  \"ho_va_ten\": \"Doi Tac Test\",\n  \"so_dien_thoai\": \"0912222222\",\n  \"email\": \"doitactest@example.com\",\n  \"password\": \"password\",\n  \"dia_chi\": \"123 Đường Test, Quận 1\",\n  \"trang_thai\": 1\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/doi-tac/create",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["doi-tac", "create"]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Gói - lấy danh sách",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/goi/data",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["goi", "data"]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Gói - tạo mới",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"ten_goi\": \"Gói Test\",\n  \"so_nguoi_toi_da\": 30,\n  \"so_phong_toi_da\": 3,\n  \"thoi_han\": 60,\n  \"mo_ta\": \"Gói test để kiểm tra API\",\n  \"is_nguoi_dung\": 1,\n  \"is_open\": 1,\n  \"is_hien_thi\": 1,\n  \"trang_thai\": 1\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/goi/create",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["goi", "create"]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Phòng họp - lấy danh sách",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/phong-hop/data",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["phong-hop", "data"]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Phòng họp - tạo mới",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"id_chu_phong\": 1,\n  \"ma_phong\": \"PH-TST\",\n  \"ten_phong\": \"Phòng Test\",\n  \"so_nguoi_toi_da\": 10,\n  \"thoi_gian_bat_dau\": \"2026-04-01T09:00:00\",\n  \"thoi_gian_ket_thuc\": \"2026-04-01T11:00:00\",\n  \"trang_thai\": 1\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/phong-hop/create",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["phong-hop", "create"]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Hóa đơn - lấy danh sách",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/hoa-don/data",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["hoa-don", "data"]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Hóa đơn - tạo mới",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"id_nguoi_dung\": 1,\n  \"id_goi\": 1,\n  \"so_tien\": 1234567,\n  \"ma_giao_dich\": \"TXN-TEST001\",\n  \"phuong_thuc_thanh_toan\": \"credit_card\",\n  \"trang_thai_thanh_toan\": \"pending\"\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/hoa-don/create",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["hoa-don", "create"]
+                }
+            },
+            "response": []
+        }
+    ],
+    "event": [
+        {
+            "listen": "prerequest",
+            "script": {
+                "type": "text/javascript",
+                "exec": []
+            }
+        },
+        {
+            "listen": "test",
+            "script": {
+                "type": "text/javascript",
+                "exec": []
+            }
+        }
+    ],
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:8000/api",
+            "type": "string"
+        },
+        {
+            "key": "token",
+            "value": "",
+            "type": "string"
+        }
+    ]
+}
